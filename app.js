@@ -52,7 +52,7 @@ function drawMap(){
   const q='q'+k,on=QS[q],c=on&&count(q),st=STUDY['room-'+k],n=st&&st[5].filter((_,j)=>done['c-room-'+k+'-'+j]).length,b=on?(c?c+' of '+on.length+' answered':'Play this room'):n?n+' of '+st[5].length+' checked':'Study page';
   const inner=`<span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${i}"/></svg>Room ${k}</span><h3>${t}</h3><p>${x}</p><b>${b}</b>`;
   return `<li class="${on?'on':''}"><a class="room" href="#room-${k}">${inner}</a></li>`}).join('')+'</ul></div>').join('');
- $('score').textContent=ROOMS.filter(x=>full(x[0])).length+' of '+ROOMS.length+' rooms';drawStart();drawPick();
+ $('score').textContent=ROOMS.filter(x=>full(x[0])).length+' of '+ROOMS.length+' rooms done';drawStart();drawPick();
 }
 
 const norm=s=>s.toLowerCase().replace(/^\s*0x/,'').replace(/[^a-z0-9]/g,'');
