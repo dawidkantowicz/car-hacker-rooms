@@ -44,7 +44,7 @@ bandit:['OverTheWire: Bandit','https://overthewire.org/wargames/bandit/','Practi
 
 canvid:['CAN bus explained',YT+'oYps7vT708E','Video','CAN bus',1,'A simple introduction from CSS Electronics. A natural first video.'],
 canart:['CAN bus explained: a simple intro',CSS+'can-bus-simple-intro-tutorial','Guide','CAN bus',1,'The written version, with pictures of every part of a frame.'],
-canvec:['Learning module CAN','https://elearning.vector.com/vl_can_introduction_en.html','Course','CAN bus',2,'Goes further: who wins the bus, how errors are caught, and what CAN FD changes.'],
+canvec:['Learning module CAN','https://elearning.vector.com/course/view.php?id=20','Course','CAN bus',2,'Goes further: who wins the bus, how errors are caught, and what CAN FD changes.'],
 cansignal:['CAN bus: networking so simple',YT+'QTTCqGtT6I4','Video','CAN bus',2,'Follows a message all the way down to the voltage on the two wires.'],
 canguide:['CAN bus: a beginner’s guide, part 1',YT+'YBrU_eZM110','Video','CAN bus',1,'The physical side of the bus, then the protocol. First of two parts.'],
 canerr:['CAN bus errors explained',CSS+'can-bus-errors-intro-tutorial','Guide','CAN bus',2,'What happens when a frame goes wrong, with recorded examples.'],
@@ -98,18 +98,18 @@ r155:['UN Regulation No. 155','https://unece.org/transport/documents/2021/03/sta
 r156:['UN Regulation No. 156','https://unece.org/transport/documents/2021/03/standards/un-regulation-no-156-software-update-and-software-update','Standard','Rules and risk',2,'Its partner, about software updates. Also free to read.'],
 iso21434:['ISO/SAE 21434','https://www.iso.org/standard/70918.html','Standard','Rules and risk',3,'The engineering standard behind it all. The preview is free, and a second edition is in the works.','Paid'],
 iso5112:['ISO/PAS 5112','https://www.iso.org/standard/80840.html','Standard','Rules and risk',3,'How to audit a carmaker’s cybersecurity. Builds on ISO 19011, the general guide to auditing.','Paid'],
-rulesvid:['Understanding ISO 21434, R155 and TARA',YT+'w4FXF0wzRpM','Video','Rules and risk',1,'How the three fit together. Start here before opening the documents.'],
+r155iso:['R155 and ISO/SAE 21434: how they relate',YT+'_oxzVNYhO4k','Video','Rules and risk',1,'A webinar on how the law and the standard fit together. Watch it before you open the documents.'],
 taralist:['TARA training',"https://www.youtube.com/playlist?list=PLcKbFosm6LVTiV0tBNikU3G8ikfYC_kBq",'Course','Rules and risk',2,'A whole playlist on risk assessment for cars.'],
-taraex:['A complete TARA example',YT+'ib25qaKKKRA','Video','Rules and risk',2,'One assessment from start to finish. Pause before each step and try it yourself.'],
+taracourse:['Two-hour TARA course','https://www.cyeqt.com/en/automotive-tara-2-hour-video-course-iso-sae-21434/','Course','Rules and risk',2,'Ends with a complete assessment on video. Pause before each step and try it yourself. Free for now, needs an account.'],
 tarahow:['How to perform a TARA',YT+'l4eG6AE6Ke8','Video','Rules and risk',2,'A webinar that follows the standard closely.'],
 nhtsa:['Cybersecurity best practices for modern vehicles','https://www.nhtsa.gov/sites/nhtsa.gov/files/2022-09/cybersecurity-best-practices-safety-modern-vehicles-2022-pre-final-tag_0_0.pdf','Guide','Rules and risk',2,'The US road safety agency’s advice to carmakers. Free to read.'],
 enisa:['Good practices for security of smart cars','https://www.enisa.europa.eu/sites/default/files/publications/Good%20practices%20for%20security%20of%20Smart%20Cars.pdf','Guide','Rules and risk',2,'The European view, with a list of threats and what to do about each.'],
 isac:['Auto-ISAC best practice guides','https://automotiveisac.com/publications-project-resources','Guide','Rules and risk',2,'Written by the carmakers themselves. Also where to sign up for their community calls.'],
 atm:['Automotive Threat Matrix','https://atm.automotiveisac.com/','Guide','Rules and risk',3,'A shared vocabulary for attacks on cars, in the style of MITRE ATT&CK.'],
 
-asrg:['Automotive Security Research Group','https://asrg.io/knowledge/','Community','People and lists',1,'A non-profit community with local groups and online talks.'],
+asrg:['Automotive Security Research Group','https://asrg.io/','Community','People and lists',1,'A non-profit community with local groups and online talks.'],
 chv:['Car Hacking Village','https://www.carhackingvillage.com/','Community','People and lists',1,'The meeting point at DEF CON, with challenges and recorded talks.'],
-escar:['escar','https://www.escar.info/','Community','People and lists',3,'The main conference on embedded security in cars. Its programme shows what the field is working on.','Paid'],
+escar:['escar','https://escar.info/','Community','People and lists',3,'The main conference on embedded security in cars. Its programme shows what the field is working on.','Paid'],
 aws1:['awesome-vehicle-security',GH+'jaredthecoder/awesome-vehicle-security','Guide','People and lists',2,'The biggest list on the subject. Many of the links here came from it.'],
 aws2:['awesome-canbus',GH+'iDoka/awesome-canbus','Guide','People and lists',2,'Every CAN tool you could want, and some you couldn’t.'],
 aws3:['awesome-automotive',GH+'Marcin214/awesome-automotive','Guide','People and lists',2,'Wider than security: AUTOSAR, safety, networks and testing.']};
@@ -160,7 +160,7 @@ engineer:['Directions','Automotive security engineer','Builds the protections in
  ['Embedded software engineer with a security focus','Automotive cybersecurity engineer','Security test engineer']],
 compliance:['Directions','Compliance','Makes sure a carmaker can prove its cars are secure enough to sell.',
  ['Since July 2024, new cars can’t be registered in the EU without cybersecurity approval under UN R155. Someone has to assess the risks, collect the evidence and get through the audit.','The core skill is the risk assessment, called a TARA: what’s worth protecting, what could go wrong, how bad it would be, how hard it is to do, and what you’ll do about it.'],
- [['Start here','bhlearn'],['Then watch','rulesvid'],['Read the law','r155'],['Read the law','r156'],['Learn the method','taralist'],['Learn the method','taraex'],['The standard','iso21434'],['Threat ideas','atm'],['Good practice','enisa'],['Good practice','nhtsa'],['Auditing','iso5112'],['Auditing','isac']],
+ [['Start here','bhlearn'],['Then watch','r155iso'],['Read the law','r155'],['Read the law','r156'],['Learn the method','taralist'],['Learn the method','taracourse'],['The standard','iso21434'],['Threat ideas','atm'],['Good practice','enisa'],['Good practice','nhtsa'],['Auditing','iso5112'],['Auditing','isac']],
  ['Explain R155, R156 and ISO 21434 in one sentence each','Find in R155 what a manufacturer must show an approval authority','Write a TARA for one feature, such as unlocking from a phone','Have someone question your ratings, and defend or change them'],'directions','Compare all three directions',
  ['Automotive cybersecurity analyst','TARA or CSMS specialist','Cybersecurity auditor, automotive']]};
 const MORE={'room-1':['multiecu','ecufunc','ecubasic','vector','bhlearn'],'room-6':['labicsim','icsim','icsimvid','canutils','secocvid']};
