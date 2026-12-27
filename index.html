@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car Hacker rooms</title>
+<meta name="claude:search" content="A hands-on learning site for car cybersecurity, in the spirit of room-and-path platforms. Find a starting point, then follow ten beginner rooms in order, try three career directions on the same car and pick one. Play two rooms with an X-ray car and a simulated dashboard, and use study pages with checklists. Has a searchable library, a glossary and interview practice. Dark carbon, red and cream.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn how cars get hacked, and how they’re protected, on a car that isn’t real. Free, in your browser, no account.">
+<!-- the picture and text people see when the link is shared; change the address if the site moves -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Car Hacker rooms">
+<meta property="og:description" content="Learn how cars get hacked, and how they’re protected, on a car that isn’t real. Free, in your browser, no account.">
+<meta property="og:url" content="https://dawidkantowicz.github.io/car-hacker-rooms/">
+<meta property="og:image" content="https://dawidkantowicz.github.io/car-hacker-rooms/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d71920'/%3E%3Cpath d='M10 10h12v12H10zM13 5v5M19 5v5M13 22v5M19 22v5M5 13h5M5 19h5M22 13h5M22 19h5' fill='none' stroke='%23f3f0e9' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Paper = reading, carbon = practice, red = action. One palette in both themes. */
+:root{color-scheme:dark;--bg:#111214;--bg2:#1a1c20;--bg3:#25282e;--line:#3a3e46;--ink:#f3f0e9;--dim:#b9bcc2;--paper:#f3f0e9;--print:#1b1c1f;--red:#d71920;--hot:#ff5557;--denim:#b8cadb;--ok:#9fd8b0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(27px,3.6vw,36px)}h3{font-size:21px}
+p{margin:0;max-width:66ch}a{color:inherit}code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1200px;margin:0 auto}
+.paper{background:var(--paper);color:var(--print);color-scheme:light}
+button,input,.btn{font:inherit;font-size:16px}
+button,.btn{cursor:pointer;min-height:44px;padding:9px 18px;border:1px solid var(--line);border-radius:6px;background:var(--bg3);color:var(--ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{border-color:var(--dim)}.go{background:var(--red);border-color:var(--red);color:#fff}.go:hover{background:#b9141a;border-color:#b9141a}
+:focus-visible{outline:3px solid var(--denim);outline-offset:2px}.paper :focus-visible{outline-color:#1c4ef5}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="g-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c4048"/><stop offset=".5" stop-color="#25282e"/><stop offset="1" stop-color="#16181b"/></linearGradient>
+<linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#53606d"/><stop offset="1" stop-color="#23292f"/></linearGradient>
+<linearGradient id="g-beam" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="-150" y2="0"><stop offset="0" stop-color="#f3f0e9" stop-opacity=".5"/><stop offset=".45" stop-color="#f3f0e9" stop-opacity=".13"/><stop offset="1" stop-color="#f3f0e9" stop-opacity="0"/></linearGradient>
+<symbol id="wheel" viewBox="-60 -60 120 120" overflow="visible"><circle r="58" fill="#0a0b0c"/><circle r="41" fill="#2a2d33" stroke="#8b9099" stroke-width="2.5"/><g stroke="#8b9099" stroke-width="6" stroke-linecap="round"><path d="M0 -8V-36M7.6 -2.5L34 -11M4.7 6.5L21 29M-4.7 6.5L-21 29M-7.6 -2.5L-34 -11"/></g><circle r="9" fill="#111214" stroke="#8b9099" stroke-width="2"/></symbol>
+<symbol id="car" viewBox="0 0 1200 400" overflow="visible">
+<ellipse cx="596" cy="383" rx="520" ry="11" fill="#050506"/>
+<path d="M118 332C104 318 100 282 112 262C124 240 176 222 236 212C300 202 352 198 398 194C452 156 520 112 604 100C700 88 812 92 886 122C938 144 972 168 1010 180C1046 186 1072 196 1080 222C1088 256 1086 300 1074 330L1070 338H973A70 70 0 1 0 837 338H353A70 70 0 1 0 217 338H126Z" fill="url(#g-body)" stroke="#9aa0a9" stroke-width="2.5"/>
+<path d="M436 196C486 160 540 124 606 116C636 112 662 111 684 110V196ZM700 110C782 108 842 116 884 136C918 152 944 170 962 184L958 196H700Z" fill="url(#g-glass)" stroke="#6d747e" stroke-width="1.5"/>
+<path d="M150 250C300 218 720 212 1076 226M436 196C428 240 432 300 446 336M692 196V336M958 196C950 214 944 230 940 246" fill="none" stroke="#565b64" stroke-width="2"/>
+<path d="M846 96L872 84L880 116" fill="#3c4048" stroke="#9aa0a9" stroke-width="2"/>
+<path d="M111 262C130 244 160 236 190 231C184 248 152 260 110 266Z" fill="#f3f0e9"/>
+<path d="M1040 194C1064 199 1078 208 1081 226L1084 250C1068 246 1054 224 1040 194Z" fill="#d71920"/>
+<use href="#wheel" x="225" y="262" width="120" height="120"/><use href="#wheel" x="845" y="262" width="120" height="120"/>
+</symbol>
+<symbol id="loom" viewBox="0 0 1200 400" overflow="visible"><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M650 270H366Q352 270 352 254Q352 238 336 238H234L222 246H182M478 270V214" stroke="#ff5557"/>
+<path d="M650 270V290Q650 300 640 300H560M640 300H744Q760 300 760 284V256Q760 240 776 240H1062" stroke="#f3f0e9"/>
+<path d="M650 270V228Q650 214 664 214H678Q692 214 692 200V140Q692 128 704 128H800M650 238H566" stroke="#b8cadb"/>
+<path d="M650 270L666 285V312Q666 322 656 322H440" stroke="#8b9099" stroke-dasharray="3 9"/></g></symbol>
+</defs></svg>
+
+<style>
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav a{text-decoration:none;padding:9px 0;font-weight:500;color:var(--dim)}nav a:hover{color:var(--ink)}
+nav .name{font:700 23px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--ink);margin-right:auto}
+nav output{font-weight:600;font-size:15px}
+@media(max-width:600px){nav output{order:1}nav a:not(.name){order:3}nav::after{content:"";order:2;width:100%}}
+</style>
+<nav aria-label="Main"><a class="name" href="#home">Car Hacker</a><a href="#paths">Rooms</a><a href="#library">Library</a><a href="#glossary">Glossary</a><a href="#about">About</a><output id="score"></output></nav>
+
+<main id="home">
+<style>
+.hero{padding:clamp(28px,4vw,52px) 0 0;overflow:hidden;background:linear-gradient(#111214 0 82%,#0b0c0d 82%)}
+.hero .in{padding:0 max(5vw,16px);max-width:1360px}
+.hero p{font-size:19px;color:var(--dim);margin:14px 0 22px;max-width:56ch}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero small{font-size:15px;color:var(--dim)}
+.hero svg{display:block;width:min(1240px,100%);margin:clamp(-60px,-4vw,0px) auto 0;height:auto;overflow:visible}
+.pulse{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 420;animation:run 4s linear infinite}
+@keyframes run{to{stroke-dashoffset:-842}}
+@media(max-width:600px){.hero br{display:none}.hero svg{width:150%;margin:8px 0 0 -4%}}
+</style>
+<section class="hero"><div class="in">
+<h1>Learn how cars get hacked, <br>on a car that isn’t real</h1>
+<p>Short rooms that explain one thing, then hand you a simulated car to try it on. No experience and no hardware needed.</p>
+<div class="row"><a class="btn go" id="cont" href="#room-1">Start room 1</a><a class="btn" href="#paths">See all ten rooms</a></div>
+</div>
+<svg viewBox="0 20 1200 380" role="img" aria-label="Side view of a car at night with its internal network wiring and computers visible">
+<path d="M114 252L-150 212V372Z" fill="url(#g-beam)"/>
+<use href="#car" width="1200" height="400"/><use href="#loom" width="1200" height="400"/>
+<path class="pulse" d="M800 128H704Q692 128 692 140V200Q692 214 678 214H664Q650 214 650 228V270V290Q650 300 640 300H560"/>
+<path class="pulse" style="animation-delay:-1.6s" d="M182 246H222L234 238H336Q352 238 352 254Q352 270 366 270H650"/>
+<g id="herochips"></g></svg>
+</section>
+
+<style>
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px clamp(28px,5vw,72px);align-items:start}
+.pick .ck{border-color:#cfcabd}.pick .btn{margin-top:18px}.pick h3{margin-top:22px;font-size:24px}
+@media(max-width:800px){.pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper" id="start"><div class="in pick"><div><h2>Find your starting point</h2><p style="margin-top:10px">Tick what you could do right now, without looking it up.</p><div id="where" aria-live="polite"></div></div><div id="ticks"></div></div></section>
+<style>
+#paths{background:var(--bg2)}
+.path{margin-top:44px}.path header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;margin-bottom:18px}.path header p{color:var(--dim)}
+.bus{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));row-gap:22px;margin:0 -8px;padding:0;list-style:none}
+.bus li{display:flex;flex-direction:column;padding:42px 8px 0;position:relative}
+.bus li::before{content:"";position:absolute;inset:0 0 auto;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' fill='none' stroke-width='3'%3E%3Cpath stroke='%23f3f0e9' d='M0 8C8-1 16-1 24 8S40 17 48 8'/%3E%3Cpath stroke='%23d71920' d='M0 8C8 17 16 17 24 8S40-1 48 8'/%3E%3C/svg%3E") 0 0/48px 16px round no-repeat}
+.bus li::after{content:"";position:absolute;left:38px;top:14px;height:28px;border-left:3px solid var(--line)}
+.bus .on::after{border-color:var(--red)}
+.room{flex:1;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:8px;border:1px solid var(--line);text-decoration:none}
+.room .t{display:flex;align-items:center;gap:10px;color:var(--dim);font-weight:500;font-size:15px}
+.room svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.room p{font-size:16px;line-height:1.45;color:var(--dim)}.room b{margin-top:auto;padding-top:6px;font-size:15px;font-weight:600;color:var(--dim)}
+.room:hover{border-color:var(--dim)}.on .room{border:1px solid var(--red);background:var(--bg)}.on .room:hover{background:#0b0c0d}.on .t{color:var(--ink)}.on .room p{color:var(--ink)}.on .room b{color:var(--hot)}
+@media(max-width:1000px){.bus.four{--n:2!important}}
+@media(max-width:600px){.bus,.bus.four{--n:1!important;margin:0;row-gap:0}.bus li{padding:0 0 14px 40px}
+.bus li::before{inset:0 auto 0 0;height:auto;width:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='48' fill='none' stroke-width='3'%3E%3Cpath stroke='%23f3f0e9' d='M8 0C-1 8-1 16 8 24S17 40 8 48'/%3E%3Cpath stroke='%23d71920' d='M8 0C17 8 17 16 8 24S-1 40 8 48'/%3E%3C/svg%3E") 0 0/16px 48px no-repeat round}
+.bus li::after{left:14px;top:30px;height:0;width:26px;border-left:0;border-top:3px solid var(--line)}}
+</style>
+<section class="band" id="paths"><div class="in">
+<h2>Ten rooms take you from zero to talking to an ECU</h2>
+<p style="margin-top:10px;color:var(--dim)">It’s one path, and everyone walks it in the same order, so there’s nothing to choose yet. Rooms 1 and 6 are playable. The others have a study page with picked videos, guides, tools and a checklist, until their playable version is built.</p>
+<div id="map"></div>
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:26px;border-radius:10px;overflow:hidden;border:1px solid #cfcabd}
+.how>div{padding:24px;display:flex;flex-direction:column;gap:10px}.how>div+div{background:var(--bg);color:var(--ink)}.how>div:last-child{background:var(--red);color:#fff}
+.how .ex{margin-top:auto;padding-top:14px;font-size:15px}
+.how pre{margin:0;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.how .fake{display:block;border:2px solid #fff;border-radius:6px;padding:9px 12px;font-size:16px}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper"><div class="in">
+<h2>Every playable room works the same way</h2>
+<div class="how">
+<div><h3>Read</h3><p>One idea, in plain words, on a light page. A few minutes at most.</p><p class="ex">“Everyone on the same bus hears every message.”</p></div>
+<div><h3>Do</h3><p>The page goes dark and you get something to use: a car, a dashboard, a terminal.</p><pre class="ex">$ candump vcan0
+  vcan0  0F1  [4]  03 20 00 5C
+  vcan0  35D  [6]  00 00 0F 00</pre></div>
+<div><h3>Answer</h3><p>Questions about what you just did. Hints are there when you’re stuck.</p><div class="ex"><span class="fake">Which ID changed?</span></div></div>
+</div></div></section>
+
+<style>.tease{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}.tease p{margin-top:8px}.redband{background:var(--red);color:#fff}.redband .btn{background:#fff;color:var(--print);border-color:#fff}</style>
+<section class="band redband"><div class="in tease"><div><h2 id="libn">The library</h2><p>Videos, guides, courses, tools and official documents, sorted by subject. Almost all of it is free.</p></div><a class="btn" href="#library">Open the library</a></div></section>
+
+<style>
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:28px}
+.next>div{display:grid;grid-template-rows:subgrid;grid-row:span 5}.next .learn{color:var(--dim);margin-top:8px}.next .btn{justify-self:start}
+.try{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:14px 16px 16px;margin:18px 0}.try b{display:block;margin-bottom:4px;color:var(--hot)}.try code{overflow-wrap:anywhere}
+.again{border-top:1px solid var(--line);margin-top:40px;padding-top:28px}.again .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.again [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#dirout p{margin:18px 0 14px;max-width:62ch}
+@media(max-width:700px){.next{grid-template-columns:minmax(0,1fr);gap:36px}.next>div{display:block}}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,16px) 34px;color:var(--dim);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+</style>
+<section class="band" id="directions"><div class="in">
+<h2>Then pick a direction, after trying all three</h2>
+<p style="margin-top:10px;color:var(--dim)">You can’t tell which job suits you before you’ve done a bit of it. So here’s one small task from each. They only need rooms 1 and 6.</p>
+<div class="next" id="dirs"></div>
+<div class="again"><h3 id="againh">Which one would you happily do again tomorrow?</h3><div class="row" id="dirpick" role="group" aria-labelledby="againh"></div><div id="dirout" aria-live="polite"></div></div>
+</div></section>
+</main>
+
+<main id="room-1" hidden>
+<style>
+.top{padding-block:clamp(26px,4vw,46px)}.top p{color:var(--dim);margin-top:10px;font-size:18px}.top .crumb{margin:0 0 8px;font-size:16px}
+.read{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);align-items:start}
+.read .txt{display:grid;gap:14px;font-size:18px}.read aside{border-top:4px solid var(--red);padding-top:14px;font-size:21px;line-height:1.4;font-weight:500}.read .words{font-size:16px;line-height:1.5;font-weight:400}
+@media(max-width:760px){.read{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top"><div class="in"><p class="crumb"><a href="#paths">Pre-Automotive</a>, room 1</p><h1>What’s inside a modern car</h1><p>By the end you can say which computer is behind a click, a light or a number on the dashboard.</p></div></header>
+<section class="band paper"><div class="in read">
+<div class="txt"><h2>A car is a network of small computers</h2>
+<p>Tap “unlock” in a phone app and a door clicks open. Between the tap and the click, several computers pass the message along.</p>
+<p>Each of them is called an <strong>electronic control unit</strong>, or ECU. An ECU has a narrow job: one runs the engine, one watches the brakes, one handles locks, lights and windows. A modern car has dozens of them, and some have more than a hundred.</p>
+<p>They talk over shared wiring called a <strong>bus</strong>. The most common kind is CAN. Everyone on the same bus hears every message.</p>
+<p>Most cars have more than one bus, so the radio isn’t on the same wires as the brakes. A computer called the <strong>gateway</strong> sits between them and decides which messages may cross.</p></div>
+<aside>An attacker asks two questions: which computers can I reach from outside, and what stands between them and the rest of the car?<div class="words" id="w-room-1"></div></aside>
+</div></section>
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px clamp(20px,3vw,44px);align-items:start}
+@media(max-width:1000px){.lab{grid-template-columns:minmax(0,1fr)}}
+.xray{display:block;width:100%;height:auto;margin-top:12px;overflow:visible}
+.chip{cursor:pointer}.chip rect{fill:var(--bg);stroke:var(--c);stroke-width:3.5}.chip path{stroke:var(--c);stroke-width:3}.chip circle{fill:transparent}
+.chip.sel rect,.chip.lit rect{fill:var(--c)}.chip:focus-visible{outline:none}.chip:focus-visible rect{stroke:#fff;stroke-width:6}
+.chip text,.lbl{font:600 23px Barlow,sans-serif;fill:var(--ink);stroke:none}.chip line{stroke:#7b818b;stroke-width:1.5}
+.picks{display:none;flex-wrap:wrap;gap:8px;margin-top:14px}.picks button{padding:8px 12px;font-size:15px}.picks [aria-pressed=true],.seg [aria-pressed=true]{background:var(--paper);color:var(--print);border-color:var(--paper)}
+@media(max-width:700px){.picks{display:flex}.chip text,.chip line,.lbl{display:none}}
+.info{border-top:3px solid var(--c,var(--line));margin-top:16px;padding-top:14px;display:grid;gap:6px;min-height:190px;align-content:start}
+.info p span{color:var(--dim)}
+.trips{margin-top:26px}.trips .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.hop{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;margin:0;padding:0;min-height:62px;align-content:start}
+.hop li{font-weight:600;opacity:.3}.hop li.lit{opacity:1}.hop li+li::before{content:"→";margin:0 10px;color:var(--hot)}
+.qs{background:var(--bg2);border-radius:10px;padding:22px}.qs h2{font-size:27px;margin-bottom:4px}
+.q{padding:16px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}.q label{display:block;font-weight:500;margin-bottom:9px}
+.q .f{display:flex;gap:8px}.q input{flex:1;min-height:44px;padding:8px 12px;border-radius:6px;border:1px solid #6a707b;background:var(--bg);color:var(--ink)}
+.q input::placeholder{color:#9297a0}.q output{display:block;font-size:16px;margin-top:8px}.q output:empty{display:none}.q.done input{border-color:var(--ok)}.q.done output{color:var(--ok)}
+.q summary{cursor:pointer;color:var(--dim);font-size:15px;padding:8px 0 0;width:max-content}.q details p{font-size:16px;color:var(--dim)}
+.fin{background:var(--red);color:#fff;border-radius:8px;padding:18px;display:grid;gap:12px;justify-items:start}.fin .btn{background:#fff;color:var(--print);border-color:#fff}
+.note{font-size:15px;color:var(--dim);margin-top:12px}
+</style>
+<section class="band"><div class="in lab"><div>
+<h2>Look inside, then send a message through</h2>
+<p style="color:var(--dim);margin-top:8px">Pick a computer to see what it does. Each solid wire colour is its own network. The dashed line is the garage’s socket.</p>
+<svg class="xray" id="xray" viewBox="60 -6 1080 452" aria-label="X-ray view of a car. Each computer is a button."><use href="#car" width="1200" height="400"/><use href="#loom" width="1200" height="400"/><g id="ends"></g><g id="chips"></g><circle id="dot" r="11" fill="#fff" stroke="#d71920" stroke-width="5" hidden/></svg>
+<div class="picks" id="picks" role="group" aria-label="Computers in the car"></div>
+<div class="info" id="info" aria-live="polite"></div>
+<div class="trips"><h3>Follow a message</h3><div class="row" id="trips"></div><ol class="hop" id="hop"></ol></div>
+<p class="note">Simplified on purpose. Every manufacturer wires its cars differently.</p>
+</div><div class="qs" id="q1"><h2>Questions</h2></div></div></section>
+<section class="band paper"><div class="in"><h2>Go deeper</h2><ul class="res" id="more-room-1"></ul></div></section>
+</main>
+
+<main id="room-6" hidden>
+<header class="band top"><div class="in"><p class="crumb"><a href="#paths">CAN Bus Foundations</a>, room 6</p><h1>Find the turn signal</h1><p>You’ll find the one message that controls the indicator, then switch it on without touching the stalk.</p></div></header>
+<style>
+.frame{display:grid;grid-template-columns:repeat(3,auto);width:max-content;max-width:100%;gap:0 clamp(14px,3vw,30px);margin:6px 0;font-size:15px}
+.frame b{font:600 clamp(19px,4vw,28px) "JetBrains Mono",monospace;border-bottom:3px solid var(--red)}.frame span{padding-top:6px}
+</style>
+<section class="band paper"><div class="in read">
+<div class="txt"><h2>Watch what moves when you move</h2>
+<p>A message on a CAN bus is called a <strong>frame</strong>. It has an ID, a length and up to eight bytes of data:</p>
+<div class="frame"><b>123</b><b>[4]</b><b>DE AD BE EF</b><span>ID</span><span>length</span><span>data</span></div>
+<p>The ID says what the message is about, not who sent it. Nobody hands you the list of what each ID means, so you work it out: change one thing in the car and look for the frame that changes with it.</p>
+<p>Three commands are enough. <code>candump</code> prints every frame, <code>cansniffer</code> keeps one row per ID and marks what changed, and <code>cansend</code> puts your own frame on the bus.</p></div>
+<aside>Some frames change all the time. Those are counters and sensors. You want the row that sits still until you touch the stalk.<div class="words" id="w-room-6"></div></aside>
+</div></section>
+<style>
+.dash{display:block;width:100%;height:auto;margin-top:16px}
+.dash text{font-family:"Barlow Semi Condensed",Barlow,sans-serif;fill:var(--ink)}
+.lamp{fill:#2b2f35}.lamp.lit{fill:#4fd07a}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;margin:12px 0 18px}.seg{display:flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:6px 0 0 6px;margin:0}.seg button:last-child{border-radius:0 6px 6px 0}
+.term{background:#08090a;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.term pre{margin:0;height:290px;overflow:auto;padding:14px;font-size:14px;line-height:1.5}
+@media(max-width:480px){.term pre{padding:10px;font-size:13px;white-space:pre-wrap}}.term .c{color:var(--denim)}.term .e,.term .w{white-space:pre-wrap}.term .e{color:var(--hot)}.term .w{color:var(--ok)}.term mark{background:var(--red);color:#fff}
+.term form{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 8px 8px 14px}
+.term input{flex:1;min-height:44px;border:0;background:none;color:var(--ink);font-family:"JetBrains Mono",monospace}
+.cmds{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cmds button{font:400 14px "JetBrains Mono",monospace;padding:8px 12px}
+.two{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;display:grid;gap:12px;justify-items:start}.two .note{margin:0}.two [aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#111214}.term .f{cursor:pointer}.term .f:hover{color:var(--denim)}.flag{background:var(--red);color:#fff;border-radius:8px;padding:14px 18px;margin-top:14px}.flag code{font-size:clamp(14px,4vw,18px);font-weight:600;overflow-wrap:anywhere}
+</style>
+<section class="band"><div class="in lab"><div>
+<h2>Your simulated car</h2>
+<svg class="dash" viewBox="0 0 720 302" role="img" aria-label="Instrument cluster with speedometer, rev counter, turn signals and door lock light">
+<path d="M22 298C4 150 60 20 180 14H540C660 20 716 150 698 298Z" fill="#0b0c0d" stroke="#3a3e46" stroke-width="3"/>
+<g id="ticks"></g>
+<path id="n1" d="M-5 0L0 -108L5 0Z" fill="#d71920"/><path id="n2" d="M-5 0L0 -108L5 0Z" fill="#d71920"/>
+<circle cx="180" cy="160" r="15" fill="#25282e"/><circle cx="540" cy="160" r="15" fill="#25282e"/>
+<path id="L" class="lamp" d="M346 62l-26-24v14h-24v20h24v14z" transform="matrix(-1 0 0 1 642 0)"/>
+<path id="R" class="lamp" d="M424 62l-26-24v14h-24v20h24v14z"/>
+<text id="kmh" x="360" y="178" text-anchor="middle" font-size="54" font-weight="700">0</text><text x="360" y="202" text-anchor="middle" font-size="18" style="fill:var(--dim)">km/h</text>
+<text id="lock" x="360" y="250" text-anchor="middle" font-size="19" font-weight="600">Doors locked</text>
+</svg>
+<div class="ctl"><div class="seg" id="stalk" role="group" aria-label="Turn signal stalk"><button data-s="1">Left</button><button data-s="0">Stalk off</button><button data-s="2">Right</button></div><button id="drive">Drive</button><button id="doors">Unlock doors</button></div>
+<div class="term"><pre id="out" tabindex="0" role="region" aria-label="Terminal output"></pre><form id="cli"><label for="cmd" class="mono">$</label><input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="type here"><button type="submit" id="run">Run</button><button type="button" id="stop">Stop</button></form></div>
+<div class="cmds" id="cmds" role="group" aria-label="Command shortcuts"></div>
+<div class="flag" id="flag" role="status" hidden>The indicator came on and nobody touched the stalk.<br><code>CH{the_dash_believes_anyone}</code></div>
+<div class="two"><h3>Round two: fix the car</h3><p>The dashboard believed you because nothing in a frame proves who sent it. Turn on signed messages, and the real ECU adds a counter and a short signature to every indicator frame. Then try your trick again.</p><button id="sec" aria-pressed="false">Turn on signed messages</button><p class="note">The real version is called SecOC, and its signature is strictly a message authentication code. This one is a toy, and a real dashboard wouldn’t tell you why it said no.</p></div>
+</div><div class="qs" id="q6"><h2>Questions</h2></div></div></section>
+<style>.own{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 48px;align-items:start}.own pre{margin:0;background:#1b1c1f;color:#f3f0e9;border-radius:8px;padding:16px;font-size:14px;line-height:1.7;overflow-x:auto}.own .btn,.own button{margin-top:10px}@media(max-width:760px){.own{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band paper"><div class="in own"><div><h2>Now with the real tools</h2><p style="margin-top:12px">The commands you just used are real ones from the Linux package <code>can-utils</code>. On your own Linux machine, the free simulator ICSim gives you the same kind of dashboard. Once it’s built, run these from its folder. Its IDs are different, so you’ll have to hunt again.</p></div>
+<div><pre id="cp">sudo modprobe vcan
+sudo ip link add dev vcan0 type vcan
+sudo ip link set up vcan0
+./icsim vcan0 &amp;
+./controls vcan0 &amp;
+cansniffer -c vcan0</pre><button id="copy">Copy commands</button></div></div>
+<div class="in" style="margin-top:44px"><h2>Go deeper</h2><ul class="res" id="more-room-6"></ul></div></section>
+</main>
+
+<style>
+.res{list-style:none;margin:16px 0 0;padding:0}
+.res li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 14px;padding:15px 0;border-top:1px solid var(--rule,#cfcabd);align-items:start}
+.res svg{width:28px;height:28px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.res a{font-weight:600;font-size:18px;text-underline-offset:3px;text-decoration-thickness:1px}.res a:hover{text-decoration-thickness:3px}
+.res .m{font-size:15px;color:#55585e}.dark .res .m{color:var(--dim)}.res .st{display:block;font-size:15px;font-weight:600;color:#b9141a}
+.done{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}.done input,.ck input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--red)}
+li.ok a{text-decoration:none;opacity:.65}
+.ck{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);cursor:pointer;font-size:18px;min-height:44px}.ck input{margin-top:3px}
+.idea{display:grid;gap:14px;font-size:18px}p{text-wrap:pretty}.words{margin:26px 0 0}.words h3{padding-bottom:10px}.words dl,.gl{margin:0}.words dt,.gl dt{font-weight:600}.words dd,.gl dd{margin:0}.words div,.gl div{padding:11px 0;border-top:1px solid #cfcabd}.gl{columns:2;column-gap:clamp(28px,5vw,72px)}.gl div{break-inside:avoid}@media(max-width:760px){.gl{columns:1}}details.iv{border-top:1px solid #cfcabd;padding:4px 0}details.iv summary{cursor:pointer;font-weight:600;font-size:18px;padding:12px 0;min-height:44px}details.iv p{padding:0 0 14px 20px}.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px)}.about ul{margin:10px 0 0;padding-left:20px}.about li{margin:6px 0}.about h2+p,.about p+p{margin-top:10px}@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}textarea{font:inherit;font-size:16px;width:100%;min-height:120px;padding:10px 12px;border-radius:6px;border:1px solid #6a707b;background:#fff;color:var(--print);display:block;margin:12px 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px clamp(28px,5vw,72px);align-items:start}
+.checks{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:start}
+.jobs{list-style:none;margin:10px 0 0;padding:0}.jobs li{padding:10px 0;border-top:1px solid var(--line)}
+@media(max-width:860px){.split,.checks{grid-template-columns:minmax(0,1fr)}}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-top:20px;max-width:640px}
+.find input{min-height:48px;padding:10px 14px;border-radius:6px;border:1px solid #6a707b;background:var(--bg);color:var(--ink)}.find input::placeholder{color:#9297a0}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.kinds [aria-pressed=true]{background:var(--paper);color:var(--print);border-color:var(--paper)}.kinds button{padding:8px 14px;font-size:15px}
+.grp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:0 40px;margin-top:40px}.grp:first-child{margin-top:0}.grp h2{font-size:26px;padding-top:14px;border-top:4px solid var(--red)}.grp .res{margin:0}.grp .res li:first-child{border-top:4px solid var(--rule,#cfcabd)}
+@media(max-width:860px){.grp{grid-template-columns:minmax(0,1fr)}.grp .res li:first-child{border-top:0}}
+@media(max-width:600px){.res li{grid-template-columns:minmax(0,1fr) auto}.res li>svg{display:none}}
+</style>
+<main id="study" hidden></main>
+
+<main id="glossary" hidden><header class="band top"><div class="in"><h1>Glossary</h1><p>The words and abbreviations this field loves, in plain language.</p></div></header><section class="band paper"><div class="in"><dl class="gl" id="gl"></dl></div></section></main>
+
+<main id="about" hidden><header class="band top"><div class="in"><h1>About this site</h1><p>Free rooms and picked resources for people who want to understand and protect connected cars.</p></div></header>
+<section class="band paper"><div class="in about">
+<div><h2>Who it’s for</h2><p>People who know a little about computers and nothing about cars. You don’t need a car, special hardware or an account.</p></div>
+<div><h2>When it gets easy</h2><p>This site is the first hill. After room 10, try <a href="https://tryhackme.com/room/phantomfob">Phantom Fob on TryHackMe</a> and <a href="https://proving-grounds.blockharbor.io/">Block Harbor’s Proving Grounds</a>. They’re harder and expect more from you.</p></div>
+<div><h2>The rules</h2><ul><li>Practise only on simulators, open test boards or hardware you own.</li><li>Testing anyone else’s car, key, app or server needs their written permission.</li><li>Never try anything on a public road.</li><li>If you find a real flaw, tell the manufacturer first and give them time to fix it.</li></ul></div>
+<div><h2>What it saves about you</h2><p>Your ticks and answers stay in this browser. There’s no account and no tracking, and the page sends nothing anywhere. Like any website, the company that hosts it can see that you visited. “Reset my progress” at the bottom of every page deletes what’s saved.</p></div>
+<div><h2>How resources are picked</h2><p>Official documents and the original researchers come first, free comes before paid, and every link says why it’s here. Nobody pays to be listed. The descriptions are a first draft, based on each source’s own summary.</p><p>The rooms are simplified on purpose, and the site isn’t connected to any carmaker.</p></div>
+<div><h2><label for="fb">Got stuck, or found a mistake?</label></h2><p>Write down where you stopped and what you expected. That’s the most useful thing anyone can give this project.</p><textarea id="fb" placeholder="Room 6: I didn’t know where to type"></textarea><button id="fbc">Copy my note</button><p style="margin-top:10px">Then send it to the person who gave you this link.</p></div>
+</div></section></main>
+
+<main id="library" hidden>
+<header class="band top"><div class="in"><h1>Library</h1><p id="libintro"></p>
+<div class="find"><input id="libq" type="search" autocomplete="off" aria-label="Search the library" placeholder="Search the library"><button id="libx">Clear</button></div>
+<div class="kinds" id="kinds" role="group" aria-label="Type"></div></div></header>
+<section class="band paper"><div class="in" id="libout"></div></section>
+</main>
+
+<footer><div class="in"><span>Practise only on simulators or on hardware you own.</span><button id="reset">Reset my progress</button></div></footer>
+
+<script src="content.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---------- content ---------- */
+const RED='#ff5557',CREAM='#f3f0e9',DENIM='#b8cadb',GREY='#9aa0a9';
+/* id: name, x, y, colour, network, job, reach, why, label x, label y, leader end y */
+const ECU={
+ brakes:['Brakes',182,246,RED,'Driving network','Reads the wheel sensors and stops the wheels from locking. The speed reading starts here too.','Nothing directly.','A false message here is a safety problem, not a nuisance.',150,176],
+ engine:['Engine',285,238,RED,'Driving network','Controls fuel, ignition and idle speed.','Nothing directly.','Tuners and thieves both want to change its software.',276,160],
+ steer:['Steering',400,270,RED,'Driving network','Adds force when you turn the wheel. Lane and parking assist steer through it.','Nothing directly.','Whoever can send it believable commands could move the wheel.',392,126],
+ cluster:['Instrument cluster',478,214,RED,'Driving network','Shows speed, warnings and indicators.','Nothing directly.','It shows what the network tells it, and usually can’t check whether that’s true.',470,60],
+ info:['Infotainment',566,238,DENIM,'Connected network','Runs the screen, maps, radio and phone pairing.','Bluetooth, Wi-Fi, USB.','In 2015 two researchers started from a Jeep Cherokee’s infotainment unit and got as far as its brakes and steering.',655,24],
+ tele:['Telematics',800,128,DENIM,'Connected network','The car’s own phone: emergency calls, app commands, updates.','The mobile network.','It can be reached from far away, so one flaw can affect many cars at once.',812,60],
+ gate:['Gateway',650,270,CREAM,'All networks','Passes messages between the networks and blocks the ones that shouldn’t cross.','Nothing directly.','Get past it and the networks stop being separate.',700,428],
+ body:['Body control',560,300,CREAM,'Comfort network','Handles locks, lights, windows and wipers, and often listens for the key.','The key’s radio signal.','It decides whether the doors open, so car thieves aim here.',560,428],
+ obd:['OBD-II port',440,322,GREY,'Diagnostics','A socket, not a computer. Garages plug in here to read fault codes.','Anyone sitting in the car.','It’s a direct way in for someone with a cable.',400,428]};
+const END={phone:['Phone app',1010,40],lock:['Door lock',800,240],tail:['Brake lights',1062,240],wheel:['Wheel sensor',285,322],tool:['Garage laptop',300,400]};
+const TRUNK='L222 246L234 238H336Q352 238 352 254Q352 270 366 270';
+const TRIPS=[
+ ['Unlock from the phone',['phone','tele','gate','body','lock'],'M1010 40L800 128H704Q692 128 692 140V200Q692 214 678 214H664Q650 214 650 228V290Q650 300 640 300H560H744Q760 300 760 284V256Q760 240 776 240H800'],
+ ['Show the speed',['wheel','brakes','cluster'],'M285 322L182 246'+TRUNK+'H478V214'],
+ ['Press the brake pedal',['brakes','gate','body','tail'],'M182 246'+TRUNK+'H650V290Q650 300 640 300H560H744Q760 300 760 284V256Q760 240 776 240H1062'],
+ ['Read a fault code',['tool','obd','gate','engine'],'M300 400L440 322H656Q666 322 666 312V285L650 270H366Q352 270 352 254Q352 238 336 238H285']];
+
+const QS={
+q1:[
+ ['ecu','What does ECU stand for?',['electroniccontrolunit'],'It’s in bold in the text above.','Right. You’ll see the short form everywhere from now on.'],
+ ['last','You unlock the car from the phone. Which computer handles the message last, before the lock moves?',['bodycontrol','body','bcm','bodycontrolmodule'],'Run “Unlock from the phone” and read the last name before the door lock.','Right. Body control is the one that works the locks.'],
+ ['speed','Which computer tells the instrument cluster how fast you’re going?',['brakes','brake','abs','brakecontrol'],'Run “Show the speed”.','Right. It already counts wheel turns, so it knows the speed.'],
+ ['cross','Every message that crosses from one network to another goes through one computer. Which?',['gateway','thegateway'],'Compare the routes. Which name keeps showing up in the middle?','Right. That makes it both a guard and a target.'],
+ ['remote','You’re an attacker in another country. Which computer would you try first?',['telematics','telematicsunit','tcu','infotainment'],'Click through them and look at what each can be reached by.','Good pick. It has a connection to the outside world.']],
+q6:[
+ ['id','Which ID changes when you move the stalk?',['2b6'],'Run cansniffer -c vcan0, then press Left and Stalk off a few times. Ignore rows that change by themselves.','That’s the one. Everything about the indicators is in this frame.'],
+ ['byte','What is the first data byte while the left signal is on?',['01','1'],'Keep cansniffer running, press Left, and read that row.','Right. Now you know both halves of the frame you need.'],
+ ['flag','Turn the stalk off and light the left arrow with your own frame. What’s the flag?',['chthedashbelievesanyone','thedashbelievesanyone'],'Stop the sniffer. The format is cansend vcan0 ID#DATA, for example cansend vcan0 123#00000000. Use your ID, and four bytes starting with 01.','You just controlled a car part by sending a message to it.'],
+ ['auth','Does a CAN frame say who sent it?',['no','nope','itdoesnt'],'Look at the three parts of a frame in the text above.','Exactly. The dashboard believed you because it can’t tell the difference. The arrow went dark again because the real ECU kept sending “off”.'],
+ ['replay','Round two: turn on signed messages, record a real 2B6 frame and send an exact copy. The dashboard calls your frame one word. Which?',['replayed','replay'],'Press Left, run candump vcan0,2B6:7FF, then press Stop and click one of the lines to load it as a command. Turn the stalk off before you send it.','Right. The signature was genuine, but its counter had been used already. That’s why a signature alone isn’t enough.']]};
+
+const KIND={Video:'M4 5h16v14H4zM10 9l5 3-5 3z',Guide:'M6 3h9l4 4v14H6zM9 11h7M9 15h7',Course:'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5',Tool:'M14 6a4 4 0 0 1 5-1l-3 3 1 2 2 1 3-3a4 4 0 0 1-6 5l-8 8-3-3 8-8a4 4 0 0 1 1-4z',Practice:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 12h.01',Standard:'M5 21h14M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z',Book:'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14',Community:'M9 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6zM3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6'};
+
+/* ---------- state ---------- */
+const KEY='carhacker-demo-1';let done={};
+try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch{}};
+const count=q=>QS[q].filter(x=>done[q+x[0]]).length;
+
+function drawMap(){
+ $('map').innerHTML=PATHS.map(([n,d,rs],i)=>`<div class="path"><header><h3 style="font-size:26px">Part ${i+1}: ${n}</h3><p>${d}</p></header><ul class="bus${rs.length>3?' four':''}" style="--n:${rs.length}">`+rs.map(([k,t,x,i])=>{
+  const q='q'+k,on=QS[q],c=on&&count(q),st=STUDY['room-'+k],n=st&&st[5].filter((_,j)=>done['c-room-'+k+'-'+j]).length,b=on?(c?c+' of '+on.length+' answered':'Play this room'):n?n+' of '+st[5].length+' checked':'Study page';
+  const inner=`<span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${i}"/></svg>Room ${k}</span><h3>${t}</h3><p>${x}</p><b>${b}</b>`;
+  return `<li class="${on?'on':''}"><a class="room" href="#room-${k}">${inner}</a></li>`}).join('')+'</ul></div>').join('');
+ $('score').textContent=ROOMS.filter(x=>full(x[0])).length+' of '+ROOMS.length+' rooms';drawStart();drawPick();
+}
+
+const norm=s=>s.toLowerCase().replace(/^\s*0x/,'').replace(/[^a-z0-9]/g,'');
+function drawQs(q,next,label){
+ const box=$(q);
+ box.innerHTML='<h2>Questions</h2>'+QS[q].map(([id,t,a,h,ok])=>`<form class="q" data-id="${id}"><label for="${q+id}">${t}</label><div class="f"><input id="${q+id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer"><button>Check</button></div><output></output><details><summary>Hint</summary><p>${h}</p></details></form>`).join('')+`<div class="fin" hidden><h3>Room finished</h3><a class="btn" href="${next}">${label}</a></div>`;
+ box.querySelectorAll('form').forEach((f,i)=>{
+  const [id,,a,,ok]=QS[q][i],inp=f.querySelector('input'),out=f.querySelector('output'),k=q+id;
+  const win=()=>{f.classList.add('done');inp.value=done[k];inp.readOnly=true;f.querySelector('button').hidden=true;f.querySelector('details').hidden=true;out.textContent=ok};
+  if(done[k])win();
+  f.onsubmit=e=>{e.preventDefault();if(done[k])return;const v=norm(inp.value);
+   if(!v)out.textContent='Type an answer first.';
+   else if(a.includes(v)){done[k]=inp.value.trim();save();win();finish();drawMap()}
+   else out.textContent='Not quite. Try again, or open the hint.'};
+ });
+ const finish=()=>{box.querySelector('.fin').hidden=count(q)<QS[q].length};finish();
+}
+
+/* ---------- room 1 ---------- */
+const PINS='M-9 -15V-21M0 -15V-21M9 -15V-21M-9 15V21M0 15V21M9 15V21';
+const chipArt='<path d="'+PINS+'"/><rect x="-15" y="-15" width="30" height="30" rx="5"/>';
+$('herochips').innerHTML=Object.values(ECU).map(e=>`<g class="chip" style="cursor:default;--c:${e[3]}" transform="translate(${e[1]} ${e[2]})">${chipArt}</g>`).join('');
+$('chips').innerHTML=Object.entries(ECU).map(([k,e])=>{const up=e[9]<e[2],ly=up?e[9]+8:e[9]-24;
+ return `<g class="chip" id="c-${k}" data-k="${k}" role="button" tabindex="0" aria-label="${e[0]}" style="--c:${e[3]}"><line x1="${e[1]}" y1="${e[2]+(up?-22:22)}" x2="${e[8]}" y2="${ly}"/><g transform="translate(${e[1]} ${e[2]})"><circle r="32"/>${chipArt}</g><text x="${e[8]}" y="${e[9]}" text-anchor="middle">${e[0]}</text></g>`}).join('');
+$('picks').innerHTML=Object.entries(ECU).map(([k,e])=>`<button data-k="${k}" aria-pressed="false">${e[0]}</button>`).join('');
+$('trips').innerHTML=TRIPS.map((t,i)=>`<button data-t="${i}">${t[0]}</button>`).join('');
+function pick(k){
+ const e=ECU[k];document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('sel',c.dataset.k===k));
+ document.querySelectorAll('#picks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ $('info').style.setProperty('--c',e[3]);
+ $('info').innerHTML=`<h3>${e[0]}</h3><p>${e[5]}</p><p><span>Network:</span> ${e[4]}</p><p><span>Reachable by:</span> ${e[6]}</p><p><span>Why attackers care:</span> ${e[7]}</p>`;
+}
+const onPick=e=>{const c=e.target.closest('[data-k]');if(c){clear();pick(c.dataset.k)}};
+$('chips').onclick=onPick;$('picks').onclick=onPick;
+$('chips').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onPick(e)}};
+let anim=0;
+function clear(){cancelAnimationFrame(anim);$('dot').setAttribute('hidden','');$('ends').innerHTML='';document.querySelectorAll('.chip.lit').forEach(c=>c.classList.remove('lit'))}
+function trip(i){
+ clear();const [,stops,d]=TRIPS[i],P=document.createElementNS('http://www.w3.org/2000/svg','path');P.setAttribute('d',d);
+ document.querySelectorAll('#chips .chip').forEach(c=>c.classList.remove('sel'));
+ const at=s=>ECU[s]||END[s];
+ $('hop').innerHTML=stops.map(s=>`<li>${at(s)[0]}</li>`).join('');
+ $('ends').innerHTML=stops.filter(s=>END[s]).map(s=>`<circle cx="${END[s][1]}" cy="${END[s][2]}" r="13" fill="#111214" stroke="#fff" stroke-width="4"/>`+(s==='phone'||s==='tool'?`<text class="lbl" x="${END[s][1]+(s==='phone'?24:-24)}" y="${END[s][2]+8}" text-anchor="${s==='phone'?'start':'end'}">${s==='phone'?'Phone':'Laptop'}</text>`:'')).join('');
+ const L=P.getTotalLength(),N=400,pos=[];let from=0;
+ for(const s of stops){const [,x,y]=at(s);let b=from,m=1e9;for(let j=from;j<=N;j++){const p=P.getPointAtLength(L*j/N),q=Math.hypot(p.x-x,p.y-y);if(q<m-.5){m=q;b=j}}pos.push(b/N);from=b}
+ const li=$('hop').children,show=t=>pos.forEach((p,j)=>{if(t>=p-.004){li[j].classList.add('lit');$('c-'+stops[j])?.classList.add('lit')}});
+ if(reduce.matches){show(1);return}
+ const dot=$('dot');dot.removeAttribute('hidden');const dur=Math.max(2200,L*3);let t0;
+ const step=n=>{t0??=n;const t=Math.min(1,(n-t0)/dur),p=P.getPointAtLength(L*t);dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);show(t);if(t<1)anim=requestAnimationFrame(step);else dot.setAttribute('hidden','')};
+ anim=requestAnimationFrame(step);
+}
+$('trips').onclick=e=>{const b=e.target.closest('[data-t]');if(b)trip(+b.dataset.t)};
+$('hop').innerHTML='<li class="lit" style="font-weight:400">Pick one and watch which computers it passes.</li>';
+pick('gate');
+
+/* ---------- room 6: the simulated car ---------- */
+const pol=(cx,cy,r,a)=>[cx+r*Math.sin(a),cy-r*Math.cos(a)],A0=-2.36,A1=2.36;
+$('ticks').innerHTML=[[180,220,20,1],[540,8,1,1]].map(([cx,max,st])=>{let s=`<circle cx="${cx}" cy="160" r="126" fill="#141619" stroke="#565b64" stroke-width="3"/>`;
+ for(let v=0;v<=max;v+=st){const a=A0+(A1-A0)*v/max,p=pol(cx,160,118,a),q=pol(cx,160,103,a),t=pol(cx,160,80,a);s+=`<path d="M${p}L${q}" stroke="#f3f0e9" stroke-width="3"/>`+(max===8||v%40===0?`<text x="${t[0]}" y="${t[1]+7}" text-anchor="middle" font-size="20" font-weight="600">${v}</text>`:'')}
+ return s+(max===8?`<text x="${cx}" y="236" text-anchor="middle" font-size="16" style="fill:#b9bcc2">rpm × 1000</text>`:'')}).join('');
+const car={sig:0,drive:false,open:false,spd:0,rpm:800,inj:0,injT:0,spdT:0,spdV:0,doorT:0,doorV:0},n={};
+const r8=x=>Math.max(0,Math.min(255,x|0)),cnt=k=>n[k]=((n[k]||0)+1)&255,rnd=m=>Math.random()*m|0;
+const BUS=[
+ ['095',200,()=>[128,0,7,244,0,0,0,cnt('a')]],
+ ['0F1',100,()=>[r8(car.rpm>>8),car.rpm&255,0,cnt('b')]],
+ ['133',200,()=>[0,0,0,0,160+rnd(6)]],
+ ['1A0',100,()=>{const v=car.spd*100|0;return[0,0,r8(v>>8),v&255,0,0,rnd(4),cnt('c')]}],
+ ['21E',500,()=>[3,142+rnd(2),50,120,0,0]],
+ ['2B6',200,()=>car.sec?signed():[car.sig,0,0,0]],
+ ['305',500,()=>[128,cnt('d')&15]],
+ ['35D',300,()=>[0,0,car.open?0:15,0,0,0]],
+ ['40C',500,()=>[2,0,0,0,30,16,0,0]],
+ ['4D1',1000,()=>[cnt('e'),0,255]]].map(([id,p,f])=>({id,p,f,t:rnd(p)}));
+const sent=new Set();
+/* a toy signature: it only has to be unpredictable enough to teach the idea */
+function signed(){const c=car.ctr=(car.ctr||rnd(9999))+1;let x=2166136261^car.key;for(const b of[43,6,car.sig,c>>8&255,c&255])x=Math.imul(x^b,16777619);
+ x=Math.imul(x^x>>>16,0x85ebca6b);x=Math.imul(x^x>>>13,0xc2b2ae35);x=(x^x>>>16)>>>0; /* mix, so one new count changes every byte */
+ const d=[car.sig,0,0,c&255,x>>>24,x>>>16&255,x>>>8&255,x&255];if(sent.size>5000)sent.clear();sent.add(hex(d).join(''));return d}
+car.key=rnd(1e9);
+const hex=a=>a.map(b=>b.toString(16).toUpperCase().padStart(2,'0'));
+let lines=[],mode=null,filt=null,seen={},dirty=true,hist=[],hi=0;
+const small=matchMedia('(max-width:480px)'); /* phones get shorter lines, so frames fit */
+const say=(t,c='')=>{lines.push([t,c]);if(lines.length>160)lines.splice(0,lines.length-160);dirty=true};
+function frame(id,data,mine){
+ const h=hex(data),now=performance.now(),s=seen[id]??={h:[],t:[]};
+ h.forEach((b,i)=>{if(s.h[i]!==undefined&&s.h[i]!==b)s.t[i]=now});s.h=h;
+ if(mode==='dump'&&(!filt||(parseInt(id,16)&filt[1])===(filt[0]&filt[1])))say(`  vcan0  ${id}   [${h.length}]  ${h.join(' ')}`);
+ if(mine){
+  if(id==='2B6'&&car.sec){say('Dashboard: rejected. This frame is '+(sent.has(h.join(''))?'replayed: its counter was already used.':data.length<8?'unsigned: anyone could have sent it.':'forged: the signature doesn’t match.'),'e');return}
+  if(id==='2B6'&&data[0]&3){car.inj=data[0]&3;car.injT=now+900;if(data[0]&1&&car.sig!==1){if($('flag').hidden){$('flag').hidden=false;say('Indicator on, stalk untouched. Flag: CH{the_dash_believes_anyone}','w')}}}
+  if(id==='1A0'&&data.length>3){car.spdV=Math.min(220,(data[2]*256+data[3])/100);car.spdT=now+900}
+  if(id==='35D'&&data.length>2){car.doorV=data[2]===0;car.doorT=now+900}
+ }
+}
+function tick(){
+ car.spd+=((car.drive?50:0)-car.spd)*.03;if(car.spd<.05)car.spd=0;car.rpm=800+car.spd*26+rnd(12);
+ for(const m of BUS)if((m.t+=50)>=m.p){m.t=0;frame(m.id,m.f())}
+ const now=performance.now(),blink=reduce.matches||now%800<440,sp=now<car.spdT?car.spdV:car.spd,on=now<car.injT?car.inj:0,op=now<car.doorT?car.doorV:car.open;
+ $('L').classList.toggle('lit',!!(on&1||car.sig===1&&blink));$('R').classList.toggle('lit',!!(on&2||car.sig===2&&blink));
+ const rot=(v,m)=>((A0+(A1-A0)*v/m)*57.2958).toFixed(1);
+ $('n1').setAttribute('transform',`translate(180 160) rotate(${rot(sp,220)})`);$('n2').setAttribute('transform',`translate(540 160) rotate(${rot(car.rpm/1000,8)})`);
+ $('kmh').textContent=Math.round(sp);$('lock').textContent=op?'Doors unlocked':'Doors locked';
+ paint(now);
+}
+let last=0;
+function paint(now){
+ if(mode!=='sniff'&&!dirty||now-last<100)return;last=now;dirty=false;const o=$('out');
+ if(mode==='sniff'){o.innerHTML='<span class="c">$ cansniffer -c vcan0</span>\n\n'+Object.keys(seen).sort().map(id=>`  ${id}   `+seen[id].h.map((b,i)=>now-(seen[id].t[i]||-9e9)<700?`<mark>${b}</mark>`:b).join(' ')).join('\n');return}
+ const f=document.createDocumentFragment();for(const [t,c] of lines){const s=document.createElement('span');s.className=c||(!mode&&t.startsWith('  vcan0')?'f':'');s.textContent=(small.matches?t.startsWith('  vcan0')?t.trim().replace(/ {2,}/g,' '):t.replace(/(\S) {2,}/g,'$1\n  '):t)+'\n';f.append(s)}
+ o.replaceChildren(f);o.scrollTop=o.scrollHeight;
+}
+function halt(){if(mode){mode=null;filt=null;say('^C')}}
+function exec(raw){
+ const c=raw.trim();if(!c)return;halt();say('$ '+c,'c');hist.push(c);hi=hist.length;let m;
+ if(/^help$/i.test(c)){['candump vcan0               print every frame','candump vcan0,1A0:7FF       print one ID only','cansniffer -c vcan0         one row per ID, changes marked','cansend vcan0 123#00000000  send a frame','clear                       empty the screen'].forEach(x=>say(x))}
+ else if(/^clear$/i.test(c)){lines=[];dirty=true}
+ else if(m=c.match(/^candump\s+vcan0(?:,([0-9a-f]{1,3}):([0-9a-f]{1,3}))?$/i)){filt=m[1]?[parseInt(m[1],16),parseInt(m[2],16)]:null;mode='dump'}
+ else if(/^cansniffer(\s+-c)?\s+vcan0(\s+-c)?$/i.test(c)){for(const k in seen)seen[k].t=[];mode='sniff'}
+ else if(m=c.match(/^cansend\s+vcan0\s+([0-9a-f]{3})#((?:[0-9a-f]{2}\.?){0,8})$/i)){const d=(m[2].match(/[0-9a-f]{2}/gi)||[]).map(x=>parseInt(x,16));frame(m[1].toUpperCase(),d,true)}
+ else if(/^cansend\b/i.test(c)){say('Wrong frame format. Use cansend vcan0 ID#DATA','e');say('The ID is 3 hex digits, and every byte is 2 hex digits.','e')}
+ else if(/^(candump|cansniffer)\b/i.test(c))say('Which interface? This car is on vcan0.','e');
+ else say(c.split(/\s+/)[0]+': command not found. Type help to see what works here.','e');
+}
+$('cli').onsubmit=e=>{e.preventDefault();exec($('cmd').value);$('cmd').value=''};
+$('stop').onclick=()=>{halt();dirty=true};
+$('out').onclick=e=>{const m=e.target.className==='f'&&e.target.textContent.match(/vcan0\s+(\w+)\s+\[\d\]\s+([\w ]+)/);if(m){$('cmd').value='cansend vcan0 '+m[1]+'#'+m[2].replace(/ /g,'');$('cmd').focus()}};
+$('sec').onclick=e=>{car.sec=!car.sec;e.target.setAttribute('aria-pressed',car.sec);e.target.textContent=car.sec?'Signed messages are on':'Turn on signed messages';say(car.sec?'The indicator ECU now signs every frame.':'Signing is off again.','w')};
+$('cmd').onkeydown=e=>{
+ if(e.ctrlKey&&e.key==='c'&&e.target.selectionStart===e.target.selectionEnd){e.preventDefault();halt()}
+ else if(e.key==='ArrowUp'&&hi>0){e.preventDefault();e.target.value=hist[--hi]}
+ else if(e.key==='ArrowDown'&&hi<hist.length){e.preventDefault();e.target.value=hist[++hi]||''}};
+const CMDS=['help','candump vcan0','cansniffer -c vcan0','cansend vcan0 '];
+$('cmds').innerHTML=CMDS.map((c,i)=>`<button data-c="${i}">${c}</button>`).join('');
+$('cmds').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=CMDS[b.dataset.c];if(c.endsWith(' ')){$('cmd').value=c;$('cmd').focus()}else exec(c)};
+const stalk=v=>{car.sig=v;document.querySelectorAll('#stalk button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===v))};
+$('stalk').onclick=e=>{const b=e.target.closest('[data-s]');if(b)stalk(+b.dataset.s)};stalk(0);
+$('drive').onclick=e=>{car.drive=!car.drive;e.target.textContent=car.drive?'Stop the car':'Drive'};
+$('doors').onclick=e=>{car.open=!car.open;e.target.textContent=car.open?'Lock doors':'Unlock doors'};
+$('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText($('cp').textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren($('cp'));b.textContent='Selected, now press copy'}setTimeout(()=>b.textContent='Copy commands',2000)};
+
+/* ---------- library and study pages ---------- */
+const LV=['','Beginner','Intermediate','Advanced'];
+const item=(id,step)=>{const [t,u,k,,l,w,p]=LIB[id],d=done['l-'+id];
+ return `<li class="${d?'ok':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${KIND[k]}"/></svg><div>${step?`<span class="st">${step}</span>`:''}<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a><div>${w}</div><div class="m">${k}, ${LV[l].toLowerCase()}${p?', paid':''}</div></div><label class="done"><input type="checkbox" data-d="l-${id}"${d?' checked':''} aria-label="Done: ${t}">Done</label></li>`};
+function drawStudy(v){
+ const [par,t,pr,idea,steps,checks,nx,nl,jobs]=STUDY[v],dir=!!jobs,n=v.slice(5);
+ let prev='';
+ $('study').innerHTML=`<header class="band top"><div class="in"><p class="crumb"><a href="#${dir?'directions':'paths'}">${par}</a>${dir?'':', room '+n}</p><h1>${t}</h1><p>${pr}</p></div></header>
+<section class="band paper"><div class="in split"><div class="idea"><h2>The idea</h2>${idea.map(p=>`<p>${p}</p>`).join('')}${dir?`<p><b>Not sure it’s for you? Try this first.</b> ${TRY[v][2]}</p>`:''}<div class="words">${words(v)}</div></div><div><h2>Work through these in order</h2><ul class="res">${steps.map(([s,id])=>{const h=item(id,s===prev?'':s);prev=s;return h}).join('')}</ul></div></div></section>
+<section class="band dark"><div class="in checks"><div><h2>You’re done when you can tick these</h2><div style="margin-top:16px">${checks.map((c,i)=>{const k='c-'+v+'-'+i;return `<label class="ck"><input type="checkbox" data-d="${k}"${done[k]?' checked':''}><span>${c}</span></label>`}).join('')}</div></div>
+<div>${dir?`<h2>Jobs it leads to</h2><ul class="jobs">${jobs.map(j=>`<li>${j}</li>`).join('')}</ul>`:'<h2>Playable version</h2><p style="margin-top:12px;color:var(--dim)">Not built yet. Until then, tick something only when you could show it to another person.</p>'}<a class="btn go" style="margin-top:20px" href="#${nx}">${nl}</a></div></div></section>`+(ASK[v]?`<section class="band paper"><div class="in split"><div><h2>Could you answer this in an interview?</h2><p style="margin-top:12px">Say your answer out loud first. Then open the question and see what you left out.</p></div><div>${ASK[v].map(([q,a])=>`<details class="iv"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>`:'');
+}
+const words=v=>`<h3>Words you’ll meet</h3><dl>${WORDS[v].map(w=>`<div><dt>${GLOSS[w][0]}</dt><dd>${GLOSS[w][1]}</dd></div>`).join('')}</dl>`;
+for(const k of ['room-1','room-6'])$('w-'+k).innerHTML=words(k);
+$('gl').innerHTML=Object.values(GLOSS).sort((a,b)=>a[0].localeCompare(b[0],'en')).map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('');
+$('fbc').onclick=async e=>{const b=e.target,f=$('fb');if(!f.value.trim()){f.focus();return}try{await navigator.clipboard.writeText(f.value);b.textContent='Copied'}catch{f.select();b.textContent='Selected, now press copy'}setTimeout(()=>b.textContent='Copy my note',2000)};
+/* progress: a room is finished when every question or checkbox is */
+const ROOMS=PATHS.flatMap(p=>p[2]);
+const full=k=>QS['q'+k]?count('q'+k)===QS['q'+k].length:STUDY['room-'+k][5].every((_,j)=>done['c-room-'+k+'-'+j]);
+function drawStart(){
+ const miss=START.findIndex((_,i)=>!done['s-'+i]),any=START.some((_,i)=>done['s-'+i]),from=miss<0?11:START[miss][1];
+ $('ticks').innerHTML=START.map(([t],i)=>`<label class="ck"><input type="checkbox" data-d="s-${i}"${done['s-'+i]?' checked':''}><span>${t}</span></label>`).join('');
+ const room=ROOMS.find(x=>x[0]===from);
+ $('where').innerHTML=room?`<h3>${any?'You can start with room '+from:'Start with room 1'}</h3><p>${room[1]}. ${room[2]}</p><a class="btn go" href="#room-${from}">Open room ${from}</a>`:`<h3>You know the basics already</h3><p>Play room 6 for fun, then try the three directions.</p><a class="btn go" href="#directions">See the directions</a>`;
+ const begun=ROOMS.some(x=>full(x[0])||Object.keys(done).some(k=>k.startsWith('q'+x[0]+'')&&QS['q'+x[0]]||k.startsWith('c-room-'+x[0]+'-'))),nx=ROOMS.find(x=>x[0]>=(any&&room?from:1)&&!full(x[0]))||ROOMS.find(x=>!full(x[0]));
+ $('cont').textContent=!nx?TRY[done.dir]?'Open '+STUDY[done.dir][1].toLowerCase():'Try the three directions':begun?'Continue with room '+nx[0]:'Start room '+nx[0];$('cont').href=nx?'#room-'+nx[0]:TRY[done.dir]?'#'+done.dir:'#directions';
+}
+/* directions: one small task from each, then pick */
+$('dirs').innerHTML=Object.keys(TRY).map(k=>`<div><h3>${STUDY[k][1]}</h3><p>${TRY[k][0]}</p><p class="learn">${TRY[k][1]}</p><div class="try"><b>Try it</b><p>${TRY[k][2]}</p></div><a class="btn" href="#${k}">Open this direction</a></div>`).join('');
+$('dirpick').innerHTML=Object.keys(TRY).map(k=>`<button data-dir="${k}">${TRY[k][3]}</button>`).join('')+'<button data-dir="none">I still can’t tell</button>';
+$('dirpick').onclick=e=>{const d=e.target.dataset?.dir;if(d){done.dir=d;save();drawMap()}};
+function drawPick(){
+ const d=done.dir,k=TRY[d]?d:'pentester',name=STUDY[k][1].toLowerCase();
+ for(const b of $('dirpick').children)b.setAttribute('aria-pressed',b.dataset.dir===d);
+ $('dirout').innerHTML=d?`<p>${d==='none'?UNSURE:'That’s the '+name+' direction.'} ${SWITCH}</p><a class="btn go" href="#${k}">Open ${name}</a>`:'';
+}
+let kind='All';
+function drawLib(){
+ const q=$('libq').value.trim().toLowerCase(),ks=['All',...Object.keys(KIND)],hit=Object.keys(LIB).filter(i=>(kind==='All'||LIB[i][2]===kind)&&(!q||q.split(/\s+/).every(w=>(LIB[i].join(' ')+' '+LV[LIB[i][4]]).toLowerCase().includes(w))));
+ $('kinds').innerHTML=ks.map(k=>`<button data-kind="${k}" aria-pressed="${k===kind}">${k==='All'?'Everything':{Community:'Communities',Practice:'Practice'}[k]||k+'s'}</button>`).join('');
+ const tops=[...new Set(hit.map(i=>LIB[i][3]))];
+ $('libout').innerHTML=tops.map(t=>`<div class="grp"><h2>${t}</h2><ul class="res">${hit.filter(i=>LIB[i][3]===t).map(i=>item(i)).join('')}</ul></div>`).join('')||'<h2>Nothing matches</h2><p style="margin-top:10px">Try a shorter word, or choose Everything.</p>';
+ const all=Object.keys(LIB).length,dn=Object.keys(LIB).filter(i=>done['l-'+i]).length;
+ $('libintro').textContent=(hit.length===all?all+' picked resources':hit.length+' of '+all+' resources')+(dn?', '+dn+' done':'')+'. Collected on 24 December 2026. The descriptions are a first draft, based on each source’s own summary.';
+}
+$('kinds').onclick=e=>{const b=e.target.closest('[data-kind]');if(b){kind=b.dataset.kind;drawLib();$('kinds').querySelector('[aria-pressed=true]').focus()}};
+$('libq').oninput=drawLib;$('libx').onclick=()=>{$('libq').value='';kind='All';drawLib();$('libq').focus()};
+addEventListener('change',e=>{const k=e.target.dataset?.d;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];save();e.target.closest('.res li')?.classList.toggle('ok',e.target.checked);drawMap();if(k.startsWith('s-'))document.querySelector(`[data-d="${k}"]`)?.focus()});
+const drawMore=()=>{for(const k in MORE)$('more-'+k).innerHTML=MORE[k].map(i=>item(i)).join('')};
+
+/* ---------- navigation ---------- */
+let timer=0;
+function route(first){
+ const h=location.hash.slice(1),v=['room-1','room-6','library','glossary','about'].includes(h)?h:Object.hasOwn(STUDY,h)?'study':'home';
+ if(v==='study')drawStudy(h);if(v==='library')drawLib();drawMore();
+ for(const m of ['home','room-1','room-6','study','library','glossary','about'])$(m).hidden=m!==v;
+ document.title=(v==='study'?STUDY[h][1]+' · ':{library:'Library · ',glossary:'Glossary · ',about:'About · '}[v]||'')+'Car Hacker rooms';
+ clearInterval(timer);timer=v==='room-6'?setInterval(tick,50):0;
+ if(v==='home'&&['paths','directions','start'].includes(h))$(h).scrollIntoView();else if(first!==true||v!=='home')scrollTo(0,0);
+}
+const draw=()=>{drawMap();drawQs('q1','#room-2','Next: How cars get hacked');drawQs('q6','#room-7','Next: open the doors');$('libn').textContent='A library of '+Object.keys(LIB).length+' picked resources'};
+$('reset').onclick=()=>{done={};save();$('flag').hidden=true;draw();route()};
+function start(d){
+ if(d&&d.done)done=d.done;if(d&&(d.kind==='All'||KIND[d.kind]))kind=d.kind;draw();
+ if(d&&d.typed)for(const [i,v] of d.typed){const e=$(i);if(e&&!e.readOnly)e.value=v}
+ say('This terminal is connected to the simulated car. Start by pressing help.');
+ addEventListener('hashchange',route);route(true);
+}
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({done,kind,typed:[...document.querySelectorAll('.q input,#cmd,#libq,#fb')].filter(i=>i.value&&!i.readOnly).map(i=>[i.id,i.value])}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>

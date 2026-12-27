@@ -1,0 +1,36 @@
+# Checks every link in the library once a week and opens an issue if one is broken.
+# To run it now: Actions tab > Check links > Run workflow.
+name: Check links
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays at 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: List the links
+        run: node .github/links.js > links.md
+
+      - name: Check them
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # Some sites answer robots with 403 or 429. That means "go away", not "broken".
+          args: --no-progress --max-retries 3 --timeout 30 --accept '100..=103,200..=299,403,429' links.md README.md
+          fail: false
+
+      - name: Open an issue if something is broken
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Broken links in the library
+          content-filepath: ./lychee/out.md
