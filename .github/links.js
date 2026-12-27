@@ -6,4 +6,4 @@ for (const [title, url] of Object.values(LIB)) console.log(`- [${title}](${url})
 
 // The website itself, and the files it can't work without.
 const SITE = 'https://dawidkantowicz.github.io/car-hacker-rooms/';
-for (const file of ['', 'content.js', 'fonts.css', 'preview.png']) console.log(`- [This site: ${file || 'front page'}](${SITE}${file})`);
+for (const file of ['', 'app.js', 'content.js', 'fonts.css', 'preview.png']) console.log(`- [This site: ${file || 'front page'}](${SITE}${file})`);
