@@ -194,7 +194,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-
 .qs{background:var(--bg2);border-radius:10px;padding:22px}.qs h2{font-size:27px;margin-bottom:4px}
 .q{padding:16px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}.q label{display:block;font-weight:500;margin-bottom:9px}
 .q .f{display:flex;gap:8px}.q input{flex:1;min-height:44px;padding:8px 12px;border-radius:6px;border:1px solid #6a707b;background:var(--bg);color:var(--ink)}
-.q input::placeholder{color:#9297a0}.q output{display:block;font-size:16px;margin-top:8px}.q output:empty{display:none}.q.done input{border-color:var(--ok)}.q.done output{color:var(--ok)}
+.q input::placeholder{color:#9297a0}.q output{display:block;font-size:16px;margin-top:8px}.q output:empty{display:none}.q.won .f{position:relative}.q.won input{border:2px solid var(--ok);background:#16261c;color:var(--ok);font-weight:600;padding-right:44px;pointer-events:none}
+.q.won .f::after{content:"";position:absolute;right:13px;top:50%;width:20px;height:20px;margin-top:-10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.5 4.5L17 5.5' fill='none' stroke='%239fd8b0' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.q.won output{color:var(--ok)}
 .q summary{cursor:pointer;color:var(--dim);font-size:15px;padding:8px 0 0;width:max-content}.q details p{font-size:16px;color:var(--dim)}
 .fin{background:var(--red);color:#fff;border-radius:8px;padding:18px;display:grid;gap:12px;justify-items:start}.fin .btn{background:#fff;color:var(--print);border-color:#fff}
 .note{font-size:15px;color:var(--dim);margin-top:12px}
@@ -321,7 +322,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const RED='#ff5557',CREAM='#f3f0e9',DENIM='#b8cadb',GREY='#9aa0a9';
 /* id: name, x, y, colour, network, job, reach, why, label x, label y, leader end y */
 const ECU={
- brakes:['Brakes',182,246,RED,'Driving network','Reads the wheel sensors and stops the wheels from locking. The speed reading starts here too.','Nothing directly.','A false message here is a safety problem, not a nuisance.',150,176],
+ brakes:['Brake control',182,246,RED,'Driving network','Reads the wheel sensors and stops the wheels from locking. The speed reading starts here too.','Nothing directly.','A false message here is a safety problem, not a nuisance.',150,176],
  engine:['Engine',285,238,RED,'Driving network','Controls fuel, ignition and idle speed.','Nothing directly.','Tuners and thieves both want to change its software.',276,160],
  steer:['Steering',400,270,RED,'Driving network','Adds force when you turn the wheel. Lane and parking assist steer through it.','Nothing directly.','Whoever can send it believable commands could move the wheel.',392,126],
  cluster:['Instrument cluster',478,214,RED,'Driving network','Shows speed, warnings and indicators.','Nothing directly.','It shows what the network tells it, and usually can’t check whether that’s true.',470,60],
@@ -341,9 +342,9 @@ const TRIPS=[
 const QS={
 q1:[
  ['ecu','What does ECU stand for?',['electroniccontrolunit'],'It’s in bold in the text above.','Right. You’ll see the short form everywhere from now on.'],
- ['last','You unlock the car from the phone. Which computer handles the message last, before the lock moves?',['bodycontrol','body','bcm','bodycontrolmodule'],'Run “Unlock from the phone” and read the last name before the door lock.','Right. Body control is the one that works the locks.'],
- ['speed','Which computer tells the instrument cluster how fast you’re going?',['brakes','brake','abs','brakecontrol'],'Run “Show the speed”.','Right. It already counts wheel turns, so it knows the speed.'],
- ['cross','Every message that crosses from one network to another goes through one computer. Which?',['gateway','thegateway'],'Compare the routes. Which name keeps showing up in the middle?','Right. That makes it both a guard and a target.'],
+ ['last','You unlock the car from the phone. Which computer handles the message last, before the lock moves?',['bodycontrol','body','bcm','bodycontrolmodule'],'Press “Unlock from the phone” and read the name just before the door lock.','Right. Body control is the one that works the locks.'],
+ ['speed','Which computer tells the instrument cluster how fast you’re going?',['brakes','brake','abs','brakecontrol','esp','esc'],'Press “Show the speed” and read the name just before the instrument cluster.','Right. It already counts wheel turns, so it knows the speed.'],
+ ['cross','Every message that crosses from one network to another goes through one computer. Which?',['gateway','centralgateway'],'Compare the routes. Which name keeps showing up in the middle?','Right. That makes it both a guard and a target.'],
  ['remote','You’re an attacker in another country. Which computer would you try first?',['telematics','telematicsunit','tcu','infotainment'],'Click through them and look at what each can be reached by.','Good pick. It has a connection to the outside world.']],
 q6:[
  ['id','Which ID changes when you move the stalk?',['2b6'],'Run cansniffer -c vcan0, then press Left and Stalk off a few times. Ignore rows that change by themselves.','That’s the one. Everything about the indicators is in this frame.'],
@@ -369,16 +370,19 @@ function drawMap(){
 }
 
 const norm=s=>s.toLowerCase().replace(/^\s*0x/,'').replace(/[^a-z0-9]/g,'');
+/* "the brake ECU" and "brake control unit" both count as "brake" */
+const plain=s=>norm(s.toLowerCase().replace(/\b(the|an?|ecu|computer|module|unit|control|controller|system)\b/g,''));
 function drawQs(q,next,label){
  const box=$(q);
  box.innerHTML='<h2>Questions</h2>'+QS[q].map(([id,t,a,h,ok])=>`<form class="q" data-id="${id}"><label for="${q+id}">${t}</label><div class="f"><input id="${q+id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer"><button>Check</button></div><output></output><details><summary>Hint</summary><p>${h}</p></details></form>`).join('')+`<div class="fin" hidden><h3>Room finished</h3><a class="btn" href="${next}">${label}</a></div>`;
  box.querySelectorAll('form').forEach((f,i)=>{
   const [id,,a,,ok]=QS[q][i],inp=f.querySelector('input'),out=f.querySelector('output'),k=q+id;
-  const win=()=>{f.classList.add('done');inp.value=done[k];inp.readOnly=true;f.querySelector('button').hidden=true;f.querySelector('details').hidden=true;out.textContent=ok};
+  const win=()=>{f.classList.add('won');inp.value=done[k];inp.readOnly=true;inp.tabIndex=-1;f.querySelector('button').hidden=true;f.querySelector('details').hidden=true;out.textContent=ok};
   if(done[k])win();
+  inp.oninput=()=>{if(!done[k])out.textContent=''};
   f.onsubmit=e=>{e.preventDefault();if(done[k])return;const v=norm(inp.value);
    if(!v)out.textContent='Type an answer first.';
-   else if(a.includes(v)){done[k]=inp.value.trim();save();win();finish();drawMap()}
+   else if(a.includes(v)||a.includes(plain(inp.value))){done[k]=inp.value.trim();save();win();finish();drawMap()}
    else out.textContent='Not quite. Try again, or open the hint.'};
  });
  const finish=()=>{box.querySelector('.fin').hidden=count(q)<QS[q].length};finish();
