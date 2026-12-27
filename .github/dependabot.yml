@@ -1,0 +1,10 @@
+# Once a month, suggests newer versions of the helpers used by the link check.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      helpers:
+        patterns: ["*"]

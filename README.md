@@ -34,12 +34,13 @@ Practise only on simulators, open test boards or hardware you own. Testing anyon
 
 ## How it's built
 
-Plain HTML, CSS and JavaScript. There's no server, no build step and no tracking. Your progress stays in your own browser.
+Plain HTML, CSS and JavaScript. There's no server, no build step and no tracking. Your progress stays in your own browser, and a security policy at the top of `index.html` tells the browser to run only this site's files and to send nothing in the background.
 
 | File | What it's for |
 |---|---|
 | `content.js` | The library, study pages, try-out tasks, glossary and interview questions. Most text fixes happen here |
-| `index.html` | The pages, both playable rooms, the simulated car and the styles |
+| `index.html` | The pages, the text of rooms 1 and 6, and the styles |
+| `app.js` | The simulated car, the terminal, the library and your progress |
 | `fonts.css` | The fonts, stored here so that nobody's browser has to ask Google for them |
 | `.github/` | A weekly check of every library link. It opens an issue when one breaks |
 
@@ -49,7 +50,7 @@ To run it on your own computer, download the folder and open `index.html`.
 
 I'm learning automotive security and building this along the way. The first drafts were written with the help of Claude, Anthropic's AI. A room changes from "first draft" to "reviewed" once I've worked through it and rewritten it myself.
 
-Found a mistake or got stuck? Please open an issue and say where you stopped and what you expected.
+Found a mistake or got stuck? Please open an issue and say where you stopped and what you expected. For a security problem, see [SECURITY.md](SECURITY.md).
 
 ## Licence
 
