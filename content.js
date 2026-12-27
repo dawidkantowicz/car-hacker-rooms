@@ -44,7 +44,7 @@ bandit:['OverTheWire: Bandit','https://overthewire.org/wargames/bandit/','Practi
 
 canvid:['CAN bus explained',YT+'oYps7vT708E','Video','CAN bus',1,'A simple introduction from CSS Electronics. A natural first video.'],
 canart:['CAN bus explained: a simple intro',CSS+'can-bus-simple-intro-tutorial','Guide','CAN bus',1,'The written version, with pictures of every part of a frame.'],
-canvec:['Learning module CAN','https://elearning.vector.com/course/view.php?id=20','Course','CAN bus',2,'Goes further: who wins the bus, how errors are caught, and what CAN FD changes.'],
+kvaser:['CAN bus protocol tutorial','https://kvaser.com/can-protocol-tutorial','Guide','CAN bus',2,'From a company that makes CAN hardware. Shows who wins the bus, what the signal looks like on the wire, and how errors are caught.'],
 cansignal:['CAN bus: networking so simple',YT+'QTTCqGtT6I4','Video','CAN bus',2,'Follows a message all the way down to the voltage on the two wires.'],
 canguide:['CAN bus: a beginner’s guide, part 1',YT+'YBrU_eZM110','Video','CAN bus',1,'The physical side of the bus, then the protocol. First of two parts.'],
 canerr:['CAN bus errors explained',CSS+'can-bus-errors-intro-tutorial','Guide','CAN bus',2,'What happens when a frame goes wrong, with recorded examples.'],
@@ -126,7 +126,7 @@ const STUDY={
  ['Create, copy, move and delete files without a mouse','Search a text file for one word and count the matches in a single line','Explain what sudo does, and why you shouldn’t use it by habit','Finish Bandit up to level 10 without a walkthrough'],'room-4','Next: Your first CAN frame'],
 'room-4':['CAN Bus Foundations','Your first CAN frame','You’ll send a message on a virtual bus and know what every part of it means.',
  ['A classic CAN frame carries an ID and up to eight bytes of data. Both are written in hex, because two hex digits are exactly one byte.','When two ECUs start talking at the same moment, the lower ID wins and the other one waits. Nothing is lost, and important messages simply get low IDs.'],
- [['Start here','canvid'],['Then read','canart'],['Try it','labsetup'],['Or watch it','vcanvid'],['Check yourself','canvec'],['Go deeper','kernel']],
+ [['Start here','canvid'],['Then read','canart'],['Try it','labsetup'],['Or watch it','vcanvid'],['Go deeper','kvaser'],['Go deeper','kernel']],
  ['Draw a frame and label its ID, length and data','Turn 1A0 into a decimal number and back again on paper','Say which of two IDs wins the bus, and why','Set up vcan0 and send a frame without looking anything up','Explain what the resistors at both ends of the wire are for'],'room-5','Next: Listening to the bus'],
 'room-5':['CAN Bus Foundations','Listening to the bus','You’ll record traffic, filter it and turn raw bytes into real values.',
  ['Raw frames are only numbers. To make sense of them you record traffic, look at one ID at a time, and compare its bytes with what the car was doing.','Carmakers keep the meaning in a DBC file. It says which bits hold the speed, and what to multiply them by to get km/h.'],
