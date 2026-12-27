@@ -23,7 +23,7 @@ const LIB={
 multiecu:['Multi-ECU architecture explained',YT+'CPxhAUJKqVo','Video','Cars',1,'Why a car has a hundred small computers and not one big one.'],
 ecufunc:['The function and purpose of all ECUs in a vehicle',YT+'2QRx7vsgHMQ','Video','Cars',1,'Goes through the main ones: engine, body, powertrain and transmission.'],
 ecubasic:['Basics of the electronic control unit',YT+'1KM0QPqRhv8','Video','Cars',1,'What’s inside one ECU and how it turns sensor readings into actions.'],
-vector:['Vector E-Learning',"https://elearning.vector.com/",'Course','Cars',2,'Short, free introductions to CAN, LIN, FlexRay, Ethernet and AUTOSAR from a company the industry buys its tools from. No account needed.'],
+vector:['Vector E-Learning','https://www.vector.com/en/business-unit/training-and-certification/elearning/','Course','Cars',2,'Free starter courses on car networks, from a company the industry buys its tools from. You may need an account.'],
 bhlearn:['Block Harbor Learn','https://learn.blockharbor.io/intro-auto-cybersecurity/','Course','Cars',1,'An open introduction to the whole field: how vehicles are built, the regulations and risk assessment. No account needed.'],
 secmap:['Automotive cybersecurity map (slides)','https://sos.asrg.io/wp-content/uploads/2023/09/Dr.-Andre-Weimerskirch_Presentation.pdf','Guide','Cars',2,'One picture of the whole field. Useful when you’re lost in the details.'],
 
