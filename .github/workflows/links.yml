@@ -1,4 +1,4 @@
-# Checks every link in the library once a week and opens an issue if one is broken.
+# Checks every link in the library, and the website itself, once a week. Opens an issue if one is broken.
 # To run it now: Actions tab > Check links > Run workflow.
 name: Check links
 
@@ -25,8 +25,7 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # Some sites answer robots with 403 or 429. That means "go away", not "broken".
-          # The site's own address is left out, because it only works once Pages is switched on.
-          args: --no-progress --max-retries 3 --timeout 30 --accept '100..=103,200..=299,403,429' --exclude '^https://dawidkantowicz[.]github[.]io' links.md README.md
+          args: --no-progress --max-retries 3 --timeout 30 --accept '100..=103,200..=299,403,429' links.md README.md
           fail: false
 
       - name: Open an issue if something is broken
