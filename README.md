@@ -6,7 +6,7 @@ Free, beginner-friendly rooms about car cybersecurity. Everything runs in your b
 
 **Open the site:** https://dawidkantowicz.github.io/car-hacker-rooms/
 
-It's made for people who know a little about computers and nothing about cars. When the rooms start to feel easy, move on to [Phantom Fob on TryHackMe](https://tryhackme.com/room/phantomfob) or [Block Harbor's Proving Grounds](https://proving-grounds.blockharbor.io/).
+It's made for people who know a little about computers and nothing about cars. When the rooms start to feel easy, move on to [Phantom Fob on TryHackMe](https://tryhackme.com/room/phantomfob) or [Block Harbor's Proving Grounds](https://learn.blockharbor.io/proving-grounds).
 
 ## What's inside
 

@@ -80,7 +80,7 @@ udsvid:['Unified Diagnostic Services explained',YT+'81IqluM86lc','Video','Diagno
 udsvid2:['What is the UDS protocol?',YT+'Z51JTQQISJc','Video','Diagnostics',2,'Split into chapters: what UDS is, why it’s used, and an overview of its services.'],
 secacc:['Security Access (0x27)',YT+'MP3QPNqy5-k','Video','Diagnostics',2,'How an ECU checks a tester before it allows anything sensitive.'],
 bhuds:['UDS and XCP starter challenge','https://learn.blockharbor.io/proving-grounds/getting-started/','Practice','Diagnostics',2,'A simulated ECU with a step-by-step walkthrough from Block Harbor. The answers are on the page, so try before you scroll. Free, needs an account.'],
-bhpg:['Proving Grounds','https://proving-grounds.blockharbor.io/','Practice','Diagnostics',3,'Old car hacking competition challenges, kept online to practise on at your own pace.'],
+bhpg:['Proving Grounds','https://learn.blockharbor.io/proving-grounds','Practice','Diagnostics',3,'Block Harbor’s practice challenges, with walkthroughs for the first ones. Work at your own pace.'],
 
 embedded:['Modern Embedded Systems Programming',"https://www.youtube.com/playlist?list=PLPW8O6W-1chwyTzI3BHwBLbGQoPFxPAPM",'Course','Protecting cars',2,'A long, hands-on course on microcontrollers in C.'],
 bootvid:['Secure boot explained',YT+'h-T-aSsu0mc','Video','Protecting cars',2,'How a chip refuses to start software it doesn’t trust.'],
